@@ -11,6 +11,8 @@ Build `source/panel.cpp`, `source/framebuffer.cpp` and `source/telex.cpp` as C++
 3. Implement `Canvas::fill` and `Canvas::text` for your renderer and call `draw()` when you repaint the panel. For libctru's RGB565 console framebuffer, use the included `Framebuffer565` adapter. Pass the rotated framebuffer pitch and the console's optional glyph table. The host presents the frame.
 4. Call `cancel()` when switching views and clearing any drag state in the host. A pending touch is ignored until release.
 
+Games that read keys as held (WASD movement) can ask `held()` each frame: it returns the key under the finger while it rests on a key (key events themselves fire on release). `modifiers()` returns the latched modifiers, Shift included.
+
 `drawPointer()` is an optional arrow renderer for the host's cursor layer. CodeDeck3DS uses it on the top screen.
 
 ## Vietnamese input

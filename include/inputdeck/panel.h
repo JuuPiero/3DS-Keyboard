@@ -42,6 +42,11 @@ public:
     // Feed all samples, including release. One semantic event at most per sample.
     Event update(Sample sample);
     void cancel();
+    // The key button under the finger right now (type Key while a key is held, None otherwise).
+    // Key events fire on release; games that need "held" state (WASD) read this every frame.
+    Event held() const;
+    // Latched modifiers (Shift, Ctrl, Alt, Super) and Caps Lock as they apply to the next key.
+    unsigned modifiers() const { return modifiers_ | (shift_ ? unsigned(Shift) : 0u); }
     bool needsDraw() const { return dirty_; }
     void draw(Canvas& canvas);
 private:

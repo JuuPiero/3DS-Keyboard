@@ -128,6 +128,15 @@ void Panel::cancel() {
     dirty_ = true;
 }
 
+Event Panel::held() const {
+    if (!touching_ || blocked_ || pad_ || pressed_ < 0) return {};
+    const auto keys = layout();
+    if (unsigned(pressed_) >= keys.count) return {};
+    const auto& b = keys.buttons[pressed_];
+    if (b.action != 0 || b.key == Key::None) return {};
+    return {EventType::Key, b.key, b.ch, 0, 0, modifiers()};
+}
+
 Event Panel::activate(const Button& b) {
     if (b.action == rightAction || b.action == middleAction) {
         pendingClick_ = false;

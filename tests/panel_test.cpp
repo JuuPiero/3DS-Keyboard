@@ -19,6 +19,9 @@ int main() {
         check(panel.update({x, y, t, true}).type == EventType::None, "tap waits for release");
         return panel.update({0, 0, t + 50, false});
     };
+    panel.update({48, 90, 0, true});
+    check(panel.held().type == EventType::Key && panel.held().character == 'q', "held key while touching");
+    check(panel.update({0, 0, 20, false}).character == 'q' && panel.held().type == EventType::None, "release ends hold");
     check(tap(48, 90, 0).character == 'q', "keyboard q");
     tap(22, 157, 100);
     check(tap(48, 90, 200).character == 'Q', "shift");
